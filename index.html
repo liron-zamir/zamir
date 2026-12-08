@@ -383,6 +383,11 @@
         position: absolute; inset: 0; z-index: 4; border-radius: 22px;
         background: rgba(255,249,234,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 10px;
       }
+      .ttt-picks { display: flex; gap: 3.5%; justify-content: center; align-items: center; width: 100%; direction: ltr; }
+      .ttt-pick { flex: 1 1 0; max-width: 31%; aspect-ratio: 1; padding: 6%; border: 4px solid var(--ttt-blue); border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(34,48,74,.15); -webkit-tap-highlight-color: transparent; }
+      .ttt-pick:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(34,48,74,.15); }
+      .ttt-pick.q { border-color: #7b5cd6; background: #f1ebff; }
+      .ttt-pick svg { width: 100%; height: 100%; display: block; }
       .ttt-start h3 { margin: 0 0 4px; font-size: 1.7rem; font-weight: 900; }
       .ttt-start .play-btn { width: 88%; justify-content: center; font-size: 1.35rem; }
       .ttt-start .play-btn.alt { background: var(--coral); box-shadow: 0 5px 0 var(--coral-dark); }
@@ -398,7 +403,7 @@
 
       .ttt-deco { display: flex; justify-content: space-between; align-items: flex-end; width: min(420px, 90vw, 52dvh); margin: 12px auto 0; pointer-events: none; }
       .ttt-deco .bear { width: 22%; } .ttt-deco .rb { width: 34%; } .ttt-deco svg { width: 100%; display: block; }
-      .ttt-peek .p-girl { position: absolute; left: 6%; bottom: 7%; height: 100%; }
+      .ttt-peek .p-girl { position: absolute; left: 6%; bottom: 7%; height: 85%; }
       .ttt-peek .p-kit { position: absolute; right: 6%; bottom: 7%; height: 90%; }
       .ttt-peek .p-girl svg, .ttt-peek .p-kit svg { height: 100%; width: auto; }
       .ttt-sub { text-align:center; color: var(--ink-soft); font-weight: 500; margin: 0; }
@@ -536,7 +541,7 @@
         </div>
         <p class="ttt-sub">מקישים על משבצת — ומציירים X</p>
         <div class="ttt-stage" style="margin-top:6px">
-          <div class="ttt-peek"><div class="p-girl"><svg viewBox="0 0 160 110" aria-hidden="true">
+          <div class="ttt-peek"><div class="p-girl"><svg viewBox="0 0 160 132" aria-hidden="true">
 <g><ellipse cx="55" cy="108" rx="42" ry="22" fill="#ff8fb5"/><circle cx="35" cy="98" r="4" fill="#ffd6e4"/><circle cx="62" cy="104" r="4" fill="#ffd6e4"/><circle cx="82" cy="96" r="3.5" fill="#ffd6e4"/>
 <circle cx="55" cy="60" r="34" fill="#c98a52"/><circle cx="38" cy="22" r="14" fill="#a8693a"/><circle cx="55" cy="54" r="29" fill="#fbd0a8"/>
 <path d="M26 50c4-22 22-30 44-24 10 3 14 10 14 24-8-10-20-14-30-12-10 2-20 6-28 12z" fill="#a8693a"/>
@@ -559,8 +564,27 @@
             <div class="ttt-grid" id="tttGrid"></div>
             <div class="ttt-start" id="tttStart">
               <h3>מי מתחיל?</h3>
-              <button class="play-btn" id="tttMeFirst" type="button">✏️ אני מתחילה</button>
-              <button class="play-btn alt" id="tttKitFirst" type="button">🐱 החתולה מתחילה</button>
+              <div class="ttt-picks">
+                <button class="ttt-pick" id="tttMeFirst" type="button" aria-label="אני מתחילה"><svg viewBox="12 0 86 96" aria-hidden="true"><g><ellipse cx="55" cy="108" rx="42" ry="22" fill="#ff8fb5"/><circle cx="35" cy="98" r="4" fill="#ffd6e4"/><circle cx="62" cy="104" r="4" fill="#ffd6e4"/><circle cx="82" cy="96" r="3.5" fill="#ffd6e4"/>
+<circle cx="55" cy="60" r="34" fill="#c98a52"/><circle cx="38" cy="22" r="14" fill="#a8693a"/><circle cx="55" cy="54" r="29" fill="#fbd0a8"/>
+<path d="M26 50c4-22 22-30 44-24 10 3 14 10 14 24-8-10-20-14-30-12-10 2-20 6-28 12z" fill="#a8693a"/>
+<path d="M28 6l12 7-2 11-12-7z M52 8l-12 5 2 11 12-5z" fill="#ff7aa8" transform="translate(-4 4)"/><circle cx="35" cy="15" r="4" fill="#ff5c8f"/>
+<path d="M40 58q5-6 10 0M62 58q5-6 10 0" stroke="#4a2c1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="38" cy="70" r="6" fill="#ff9aa0" opacity=".6"/><circle cx="72" cy="70" r="6" fill="#ff9aa0" opacity=".6"/>
+<path d="M45 70q10 16 20 0z" fill="#e8465a" stroke="#a02838" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="24" cy="82" r="9" fill="#fbd0a8"/><circle cx="86" cy="82" r="9" fill="#fbd0a8"/></g></svg></button>
+                <button class="ttt-pick" id="tttKitFirst" type="button" aria-label="החתולה מתחילה"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M18 46L22 8l28 22z M102 46L98 8L70 30z" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 34l-1-14 12 9z M94 34l1-14-12 9z" fill="#ffb3c6"/>
+<ellipse cx="60" cy="62" rx="46" ry="38" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/>
+<path d="M44 26v8M60 22v10M76 26v8" stroke="#dcd0c2" stroke-width="3" stroke-linecap="round"/>
+<path d="M34 58q6-8 12 0M74 58q6-8 12 0" stroke="#5a3a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M55 68h10l-5 6z" fill="#ff8fa8"/><path d="M60 74q-6 8-12 3M60 74q6 8 12 3" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="30" cy="70" r="6" fill="#ffb3c6" opacity=".7"/><circle cx="90" cy="70" r="6" fill="#ffb3c6" opacity=".7"/>
+<path d="M4 64l20 3M4 76l20-3M116 64l-20 3M116 76l-20-3" stroke="#8a7766" stroke-width="2" stroke-linecap="round"/>
+<path d="M82 20l16-10 4 18z M82 20l-4 18 16-6z" fill="#ff7aa8" transform="translate(6 -2)"/><circle cx="92" cy="20" r="5" fill="#ff5c8f"/>
+<ellipse cx="38" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/><ellipse cx="82" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/></svg></button>
+                <button class="ttt-pick q" id="tttRandFirst" type="button" aria-label="מי יתחיל? הגרלה"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tttQg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="#7b5cd6"/><circle cx="50" cy="50" r="44" fill="none" stroke="#5a3fb0" stroke-width="4"/><path d="M33 38c0-10 7-16 17-16s17 6 17 15c0 7-4 10-9 14-4 3-6 6-6 11v3" fill="none" stroke="#5a3fb0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 38c0-10 7-16 17-16s17 6 17 15c0 7-4 10-9 14-4 3-6 6-6 11v3" fill="none" stroke="url(#tttQg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="77" r="7.5" fill="#5a3fb0"/><circle cx="52" cy="77" r="5" fill="url(#tttQg)"/><circle cx="20" cy="22" r="3" fill="#fff" opacity=".8"/><circle cx="82" cy="18" r="2.2" fill="#fff" opacity=".8"/><circle cx="86" cy="76" r="2.6" fill="#fff" opacity=".7"/></svg></button>
+              </div>
             </div>
           </div>
         </div>
@@ -1347,6 +1371,7 @@
       $("tttHomeBtn").addEventListener("click", function () { clearTimeout(tttTimer); tttOver = true; tttStopConfetti(); $("tttOverlay").classList.add("hidden"); showScreen("screen-home"); });
       $("tttMeFirst").addEventListener("click", function () { ensureAudio(); tttNew(true); });
       $("tttKitFirst").addEventListener("click", function () { ensureAudio(); tttNew(false); });
+      $("tttRandFirst").addEventListener("click", function () { ensureAudio(); tttNew(Math.random() < 0.5); });
       $("tttAgainBtn").addEventListener("click", function () { tttAsk(); });
       $("tttOverHome").addEventListener("click", function () { $("tttHomeBtn").click(); });
       $("tttRestartBtn").addEventListener("click", function () { tttAsk(); });
