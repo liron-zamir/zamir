@@ -348,6 +348,60 @@
         .deco .star, .trophy-wrap svg, .trophy-wrap .rays,
         body.on-home, .magic span, .home-icon, .mem-card.matched .mem-inner { animation: none; }
       }
+
+      /* ---------- tic-tac-toe (crayon notebook) ---------- */
+      #screen-ttt { --ttt-red: #f0525a; --ttt-teal: #17a398; --ttt-blue: #5b8fd6; }
+      .ttt-stage { position: relative; width: min(420px, 90vw, 52dvh); margin: 0 auto; padding-top: calc(min(420px, 90vw, 52dvh) * .27); }
+      .ttt-peek { position: absolute; top: 0; left: 0; right: 0; height: calc(min(420px, 90vw, 52dvh) * .34); z-index: 3; pointer-events: none; }
+      .ttt-peek svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .ttt-paper {
+        position: relative; z-index: 2; border-radius: 22px; padding: 4.5%;
+        background:
+          repeating-linear-gradient(to bottom, transparent 0 23px, rgba(91,143,214,.28) 23px 25px),
+          #fff9ea;
+        box-shadow: 0 0 0 4px #f3e7c8, 0 8px 0 rgba(34,48,74,.10), 0 16px 30px rgba(34,48,74,.15);
+      }
+      .ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5%; aspect-ratio: 1; }
+      .ttt-cell {
+        position: relative; padding: 0; min-width: 0; min-height: 0; aspect-ratio: 1;
+        border: 4px solid var(--ttt-blue); border-radius: 18px;
+        background: rgba(255,255,255,.55); filter: url(#tttCrayon);
+        display: flex; align-items: center; justify-content: center;
+        touch-action: manipulation;
+      }
+      .ttt-cell:active:not(:disabled) { transform: scale(.95); }
+      .ttt-cell.empty:not(:disabled):hover { background: rgba(255,230,230,.7); }
+      .ttt-cell:disabled { cursor: default; }
+      .ttt-cell svg { width: 78%; height: 78%; overflow: visible; }
+      .ttt-cell .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: tttDraw .35s ease-out forwards; }
+      .ttt-cell .draw.d2 { animation-delay: .17s; }
+      @keyframes tttDraw { to { stroke-dashoffset: 0; } }
+      .ttt-cell.win { background: rgba(255,240,170,.9); animation: tttWin .6s ease-in-out 3; }
+      @keyframes tttWin { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08) rotate(-2deg); } }
+      .ttt-status { text-align: center; font-size: 1.35rem; font-weight: 800; min-height: 2.2em; margin: 14px 0 0; display: flex; align-items: center; justify-content: center; }
+      .ttt-start {
+        position: absolute; inset: 0; z-index: 4; border-radius: 22px;
+        background: rgba(255,249,234,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 10px;
+      }
+      .ttt-start h3 { margin: 0 0 4px; font-size: 1.7rem; font-weight: 900; }
+      .ttt-start .play-btn { width: 88%; justify-content: center; font-size: 1.35rem; }
+      .ttt-start .play-btn.alt { background: var(--coral); box-shadow: 0 5px 0 var(--coral-dark); }
+      .ttt-start .play-btn.alt:active { box-shadow: 0 1px 0 var(--coral-dark); }
+      #tttOverlay {
+        position: fixed; inset: 0; z-index: 90; background: rgba(34,48,74,.45);
+        display: flex; align-items: center; justify-content: center; padding: 18px;
+      }
+      #tttConfetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      #tttOverlay .win-card h2 { font-size: 2rem; }
+      .ttt-face { width: 130px; height: 130px; margin: 0 auto; display: block; animation: trophyBounce 1.2s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .ttt-face, .ttt-cell.win { animation: none; } }
+
+      .ttt-deco { display: flex; justify-content: space-between; align-items: flex-end; width: min(420px, 90vw, 52dvh); margin: 12px auto 0; pointer-events: none; }
+      .ttt-deco .bear { width: 22%; } .ttt-deco .rb { width: 34%; } .ttt-deco svg { width: 100%; display: block; }
+      .ttt-peek .p-girl { position: absolute; left: 6%; bottom: 7%; height: 100%; }
+      .ttt-peek .p-kit { position: absolute; right: 6%; bottom: 7%; height: 90%; }
+      .ttt-peek .p-girl svg, .ttt-peek .p-kit svg { height: 100%; width: auto; }
+      .ttt-sub { text-align:center; color: var(--ink-soft); font-weight: 500; margin: 0; }
     </style>
   </head>
   <body class="on-home">
@@ -390,6 +444,23 @@
             <span class="badge">חדש!</span>
             <p>הופכים קלפים ומוצאים זוגות זהים של תמונות</p>
             <button class="play-btn" id="openMemoryBtn" type="button">▶ שחקי עכשיו</button>
+          </article>
+          <article class="game-card">
+            <div class="cover" style="background:#fff9ea;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 160 100" style="height:100%" aria-hidden="true"><rect x="0" y="0" width="160" height="100" fill="#dcefff"/><g fill="#fff9ea" stroke="#5b8fd6" stroke-width="3"><rect x="40" y="10" width="26" height="26" rx="6"/><rect x="67" y="10" width="26" height="26" rx="6"/><rect x="94" y="10" width="26" height="26" rx="6"/><rect x="40" y="37" width="26" height="26" rx="6"/><rect x="67" y="37" width="26" height="26" rx="6"/><rect x="94" y="37" width="26" height="26" rx="6"/><rect x="40" y="64" width="26" height="26" rx="6"/><rect x="67" y="64" width="26" height="26" rx="6"/><rect x="94" y="64" width="26" height="26" rx="6"/></g><g stroke="#f0525a" stroke-width="4" stroke-linecap="round"><path d="M47 17l12 12M59 17L47 29M74 44l12 12M86 44L74 56M101 71l12 12M113 71l-12 12"/></g><g fill="none" stroke="#17a398" stroke-width="4"><circle cx="80" cy="23" r="8"/><circle cx="53" cy="50" r="8"/><circle cx="107" cy="23" r="8"/></g><g transform="translate(4 52) scale(.3)"><svg viewBox="0 0 120 110" aria-hidden="true">
+<path d="M18 46L22 8l28 22z M102 46L98 8L70 30z" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 34l-1-14 12 9z M94 34l1-14-12 9z" fill="#ffb3c6"/>
+<ellipse cx="60" cy="62" rx="46" ry="38" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/>
+<path d="M44 26v8M60 22v10M76 26v8" stroke="#dcd0c2" stroke-width="3" stroke-linecap="round"/>
+<path d="M34 58q6-8 12 0M74 58q6-8 12 0" stroke="#5a3a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M55 68h10l-5 6z" fill="#ff8fa8"/><path d="M60 74q-6 8-12 3M60 74q6 8 12 3" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="30" cy="70" r="6" fill="#ffb3c6" opacity=".7"/><circle cx="90" cy="70" r="6" fill="#ffb3c6" opacity=".7"/>
+<path d="M4 64l20 3M4 76l20-3M116 64l-20 3M116 76l-20-3" stroke="#8a7766" stroke-width="2" stroke-linecap="round"/>
+<path d="M82 20l16-10 4 18z M82 20l-4 18 16-6z" fill="#ff7aa8" transform="translate(6 -2)"/><circle cx="92" cy="20" r="5" fill="#ff5c8f"/>
+<ellipse cx="38" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/><ellipse cx="82" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/></svg></g></svg></div>
+            <h2>איקס עיגול</h2>
+            <span class="badge">חדש!</span>
+            <p>מציירים X ומנצחים את החתולה</p>
+            <button class="play-btn" id="openTttBtn" type="button">▶ שחקי עכשיו</button>
           </article>
           <article class="game-card soon-card">
             <div class="big" aria-hidden="true">🎁</div>
@@ -454,7 +525,64 @@
           <button class="ctl-btn" id="memShuffleBtn" type="button">🔀 ערבבי שוב</button>
         </div>
       </section>
+
+      <!-- ======== TIC-TAC-TOE ======== -->
+      <section id="screen-ttt" class="hidden">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tttCrayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 0.35" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+        <div class="screen-head">
+          <button class="icon-btn" id="tttHomeBtn" type="button" aria-label="חזרה הביתה">🏠</button>
+          <h2>איקס עיגול</h2>
+          <button class="icon-btn" id="tttRestartBtn" type="button" aria-label="עוד פעם">🔄</button>
+        </div>
+        <p class="ttt-sub">מקישים על משבצת — ומציירים X</p>
+        <div class="ttt-stage" style="margin-top:6px">
+          <div class="ttt-peek"><div class="p-girl"><svg viewBox="0 0 160 110" aria-hidden="true">
+<g><ellipse cx="55" cy="108" rx="42" ry="22" fill="#ff8fb5"/><circle cx="35" cy="98" r="4" fill="#ffd6e4"/><circle cx="62" cy="104" r="4" fill="#ffd6e4"/><circle cx="82" cy="96" r="3.5" fill="#ffd6e4"/>
+<circle cx="55" cy="60" r="34" fill="#c98a52"/><circle cx="38" cy="22" r="14" fill="#a8693a"/><circle cx="55" cy="54" r="29" fill="#fbd0a8"/>
+<path d="M26 50c4-22 22-30 44-24 10 3 14 10 14 24-8-10-20-14-30-12-10 2-20 6-28 12z" fill="#a8693a"/>
+<path d="M28 6l12 7-2 11-12-7z M52 8l-12 5 2 11 12-5z" fill="#ff7aa8" transform="translate(-4 4)"/><circle cx="35" cy="15" r="4" fill="#ff5c8f"/>
+<path d="M40 58q5-6 10 0M62 58q5-6 10 0" stroke="#4a2c1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="38" cy="70" r="6" fill="#ff9aa0" opacity=".6"/><circle cx="72" cy="70" r="6" fill="#ff9aa0" opacity=".6"/>
+<path d="M45 70q10 16 20 0z" fill="#e8465a" stroke="#a02838" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="24" cy="82" r="9" fill="#fbd0a8"/><circle cx="86" cy="82" r="9" fill="#fbd0a8"/></g></svg></div><div class="p-kit"><svg viewBox="0 0 120 110" aria-hidden="true">
+<path d="M18 46L22 8l28 22z M102 46L98 8L70 30z" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M26 34l-1-14 12 9z M94 34l1-14-12 9z" fill="#ffb3c6"/>
+<ellipse cx="60" cy="62" rx="46" ry="38" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/>
+<path d="M44 26v8M60 22v10M76 26v8" stroke="#dcd0c2" stroke-width="3" stroke-linecap="round"/>
+<path d="M34 58q6-8 12 0M74 58q6-8 12 0" stroke="#5a3a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M55 68h10l-5 6z" fill="#ff8fa8"/><path d="M60 74q-6 8-12 3M60 74q6 8 12 3" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="30" cy="70" r="6" fill="#ffb3c6" opacity=".7"/><circle cx="90" cy="70" r="6" fill="#ffb3c6" opacity=".7"/>
+<path d="M4 64l20 3M4 76l20-3M116 64l-20 3M116 76l-20-3" stroke="#8a7766" stroke-width="2" stroke-linecap="round"/>
+<path d="M82 20l16-10 4 18z M82 20l-4 18 16-6z" fill="#ff7aa8" transform="translate(6 -2)"/><circle cx="92" cy="20" r="5" fill="#ff5c8f"/>
+<ellipse cx="38" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/><ellipse cx="82" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/></svg></div></div>
+          <div class="ttt-paper">
+            <div class="ttt-grid" id="tttGrid"></div>
+            <div class="ttt-start" id="tttStart">
+              <h3>מי מתחיל?</h3>
+              <button class="play-btn" id="tttMeFirst" type="button">✏️ אני מתחילה</button>
+              <button class="play-btn alt" id="tttKitFirst" type="button">🐱 החתולה מתחילה</button>
+            </div>
+          </div>
+        </div>
+        <p class="ttt-status" id="tttStatus" aria-live="polite"></p>
+        <div class="ttt-deco" aria-hidden="true"><div class="bear"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="#b5764a"/><circle cx="80" cy="22" r="12" fill="#b5764a"/><circle cx="20" cy="22" r="6" fill="#f1b88c"/><circle cx="80" cy="22" r="6" fill="#f1b88c"/><circle cx="50" cy="48" r="36" fill="#c8885a"/><ellipse cx="50" cy="60" rx="16" ry="12" fill="#f3d2ae"/><circle cx="37" cy="42" r="4" fill="#3b2418"/><circle cx="63" cy="42" r="4" fill="#3b2418"/><ellipse cx="50" cy="55" rx="5.5" ry="4" fill="#3b2418"/><path d="M50 59v4q-5 5-10 1M50 63q5 5 10 1" stroke="#3b2418" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="29" cy="56" r="6" fill="#ff9aa0" opacity=".6"/><circle cx="71" cy="56" r="6" fill="#ff9aa0" opacity=".6"/></svg></div><div class="rb"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M12 62A48 48 0 0 1 108 62" stroke="#ff7a7a"/><path d="M20 62A40 40 0 0 1 100 62" stroke="#ffb35c"/><path d="M28 62A32 32 0 0 1 92 62" stroke="#ffd95c"/><path d="M36 62A24 24 0 0 1 84 62" stroke="#7ad6a0"/><path d="M44 62A16 16 0 0 1 76 62" stroke="#7ab6ff"/></g><ellipse cx="14" cy="62" rx="14" ry="8" fill="#fff"/><ellipse cx="106" cy="62" rx="14" ry="8" fill="#fff"/></svg></div></div>
+      </section>
     </main>
+
+
+    <!-- ======== TIC-TAC-TOE RESULT ======== -->
+    <div id="tttOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="סוף המשחק">
+      <canvas id="tttConfetti"></canvas>
+      <div class="win-card">
+        <div class="ttt-face" id="tttFace" aria-hidden="true"></div>
+        <h2 id="tttTitle"></h2>
+        <p id="tttText"></p>
+        <div class="win-btns">
+          <button class="play-btn" id="tttAgainBtn" type="button">🔄 עוד פעם</button>
+          <button class="icon-nav home" id="tttOverHome" type="button" aria-label="משחק אחר" style="width:76px;height:76px;border-radius:50%;background:#eef4fa;box-shadow:0 5px 0 rgba(34,48,74,.18);display:flex;align-items:center;justify-content:center;padding:0"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:40px;height:40px;fill:#22304a"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+        </div>
+      </div>
+    </div>
 
     <!-- ======== WIN OVERLAY ======== -->
     <div id="winOverlay" class="hidden" role="dialog" aria-modal="true" aria-label="הפאזל הושלם">
@@ -537,7 +665,7 @@
       }
 
       /* ================= screens ================= */
-      var screens = ["screen-home", "screen-picker", "screen-puzzle", "screen-memory"];
+      var screens = ["screen-home", "screen-picker", "screen-puzzle", "screen-memory", "screen-ttt"];
       function showScreen(id) {
         screens.forEach(function (s) { $(s).classList.toggle("hidden", s !== id); });
         document.body.classList.toggle("on-home", id === "screen-home");
@@ -1081,6 +1209,147 @@
         var ctx = canvas.getContext("2d");
         ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
+
+      /* ================= tic-tac-toe (Mila vs the kitten) ================= */
+      var TTT_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      var tttBoard = [], tttOver = true, tttBusy = false, tttTimer = 0, tttCells = [];
+      var TTT_FACE_GIRL = '<svg viewBox="0 -2 110 100" aria-hidden="true"><g><ellipse cx="55" cy="108" rx="42" ry="22" fill="#ff8fb5"/><circle cx="35" cy="98" r="4" fill="#ffd6e4"/><circle cx="62" cy="104" r="4" fill="#ffd6e4"/><circle cx="82" cy="96" r="3.5" fill="#ffd6e4"/><circle cx="55" cy="60" r="34" fill="#c98a52"/><circle cx="38" cy="22" r="14" fill="#a8693a"/><circle cx="55" cy="54" r="29" fill="#fbd0a8"/><path d="M26 50c4-22 22-30 44-24 10 3 14 10 14 24-8-10-20-14-30-12-10 2-20 6-28 12z" fill="#a8693a"/><path d="M28 6l12 7-2 11-12-7z M52 8l-12 5 2 11 12-5z" fill="#ff7aa8" transform="translate(-4 4)"/><circle cx="35" cy="15" r="4" fill="#ff5c8f"/><path d="M40 58q5-6 10 0M62 58q5-6 10 0" stroke="#4a2c1a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="38" cy="70" r="6" fill="#ff9aa0" opacity=".6"/><circle cx="72" cy="70" r="6" fill="#ff9aa0" opacity=".6"/><path d="M45 70q10 16 20 0z" fill="#e8465a" stroke="#a02838" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="82" r="9" fill="#fbd0a8"/><circle cx="86" cy="82" r="9" fill="#fbd0a8"/></g></svg>';
+      var TTT_FACE_KIT = '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M18 46L22 8l28 22z M102 46L98 8L70 30z" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3" stroke-linejoin="round"/><path d="M26 34l-1-14 12 9z M94 34l1-14-12 9z" fill="#ffb3c6"/><ellipse cx="60" cy="62" rx="46" ry="38" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/><path d="M44 26v8M60 22v10M76 26v8" stroke="#dcd0c2" stroke-width="3" stroke-linecap="round"/><path d="M34 58q6-8 12 0M74 58q6-8 12 0" stroke="#5a3a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M55 68h10l-5 6z" fill="#ff8fa8"/><path d="M60 74q-6 8-12 3M60 74q6 8 12 3" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="6" fill="#ffb3c6" opacity=".7"/><circle cx="90" cy="70" r="6" fill="#ffb3c6" opacity=".7"/><path d="M4 64l20 3M4 76l20-3M116 64l-20 3M116 76l-20-3" stroke="#8a7766" stroke-width="2" stroke-linecap="round"/><path d="M82 20l16-10 4 18z M82 20l-4 18 16-6z" fill="#ff7aa8" transform="translate(6 -2)"/><circle cx="92" cy="20" r="5" fill="#ff5c8f"/><ellipse cx="38" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/><ellipse cx="82" cy="104" rx="14" ry="9" fill="#fffdf8" stroke="#c9b9a8" stroke-width="3"/></svg>';
+      var tttGrid = $("tttGrid");
+      var TTT_X = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#f0525a" stroke-width="13" stroke-linecap="round"><path class="draw" pathLength="100" d="M22 22 L78 78"/><path class="draw d2" pathLength="100" d="M78 21 L22 79"/></g></svg>';
+      var TTT_O = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#17a398" stroke-width="11" stroke-linecap="round"><path class="draw" pathLength="100" d="M50 18 C78 16 84 46 78 66 C70 88 34 90 22 66 C14 44 24 20 52 20"/><path class="draw d2" pathLength="100" stroke-width="5" opacity=".6" d="M50 27 C70 26 74 46 70 60 C64 78 38 80 30 62 C24 46 32 28 50 28"/></g></svg>';
+      for (var ti = 0; ti < 9; ti++) {
+        (function (i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "ttt-cell empty"; b.setAttribute("aria-label", "משבצת " + (i + 1));
+          b.addEventListener("click", function () { tttMila(i); });
+          tttGrid.appendChild(b); tttCells.push(b);
+        })(ti);
+      }
+      function tttSay(t) { $("tttStatus").textContent = t; }
+      function tttWinner(bd) {
+        for (var i = 0; i < TTT_LINES.length; i++) {
+          var l = TTT_LINES[i];
+          if (bd[l[0]] && bd[l[0]] === bd[l[1]] && bd[l[0]] === bd[l[2]]) return { who: bd[l[0]], line: l };
+        }
+        return null;
+      }
+      function tttEmpties() { var r = []; for (var i = 0; i < 9; i++) if (!tttBoard[i]) r.push(i); return r; }
+      function tttNew(milaFirst) {
+        clearTimeout(tttTimer);
+        tttBoard = []; tttOver = false; tttBusy = false;
+        tttCells.forEach(function (c) { c.innerHTML = ""; c.className = "ttt-cell empty"; c.disabled = false; });
+        $("tttStart").classList.add("hidden");
+        $("tttOverlay").classList.add("hidden"); tttStopConfetti();
+        if (milaFirst) tttSay("תורך! הקישי על משבצת");
+        else { tttBusy = true; tttSay("החתולה חושבת…"); tttTimer = setTimeout(tttKitten, 800); }
+      }
+      function tttAsk() {
+        clearTimeout(tttTimer);
+        tttOver = true; tttBusy = false;
+        tttCells.forEach(function (c) { c.disabled = true; });
+        $("tttOverlay").classList.add("hidden"); tttStopConfetti();
+        tttSay("");
+        $("tttStart").classList.remove("hidden");
+      }
+      function tttPlace(i, who) {
+        tttBoard[i] = who;
+        var c = tttCells[i];
+        c.innerHTML = who === "X" ? TTT_X : TTT_O;
+        c.className = "ttt-cell"; c.disabled = true;
+        if (ensureAudio()) {
+          if (who === "X") { tone(520, 0, 0.12, "triangle", 0.16, 760); }
+          else { tone(400, 0, 0.14, "sine", 0.14, 300); }
+        }
+        var w = tttWinner(tttBoard);
+        if (w) { tttEnd(w); return true; }
+        if (!tttEmpties().length) { tttEnd(null); return true; }
+        return false;
+      }
+      function tttMila(i) {
+        if (tttOver || tttBusy || tttBoard[i]) return;
+        if (tttPlace(i, "X")) return;
+        tttBusy = true; tttSay("החתולה חושבת…");
+        tttTimer = setTimeout(tttKitten, 650 + Math.random() * 450);
+      }
+      /* the kitten is gentle: mostly random, and often "misses" a win or a block on purpose */
+      function tttFindLine(who) {
+        var opts = [];
+        TTT_LINES.forEach(function (l) {
+          var m = 0, e = -1;
+          l.forEach(function (k) { if (tttBoard[k] === who) m++; else if (!tttBoard[k]) e = k; });
+          if (m === 2 && e >= 0) opts.push(e);
+        });
+        return opts.length ? opts[0] : -1;
+      }
+      function tttKitten() {
+        if (tttOver) return;
+        var em = tttEmpties(), pick = -1, r = Math.random();
+        var win = tttFindLine("O"), block = tttFindLine("X");
+        if (win >= 0 && r < 0.35) pick = win;
+        else if (block >= 0 && r > 0.88) pick = block;
+        if (pick < 0) {
+          /* random, but never the winning square by accident-on-purpose less often than chance */
+          var pool = em.filter(function (k) { return k !== win || Math.random() < 0.3; });
+          if (!pool.length) pool = em;
+          pick = pool[Math.floor(Math.random() * pool.length)];
+        }
+        tttBusy = false;
+        if (!tttPlace(pick, "O")) tttSay("תורך! הקישי על משבצת");
+      }
+      function tttEnd(w) {
+        tttOver = true; tttBusy = false;
+        tttCells.forEach(function (c) { c.disabled = true; });
+        var title, text, face;
+        if (w && w.who === "X") {
+          w.line.forEach(function (k) { tttCells[k].classList.add("win"); });
+          title = "כל הכבוד מילה, ניצחת!"; text = "את אלופה! רוצה עוד משחק?"; face = "happy";
+          tttSay("ניצחת! 🎉");
+          setTimeout(function () { playVictorySound(); tttConfetti(); }, 500);
+        } else if (w) {
+          w.line.forEach(function (k) { tttCells[k].classList.add("win"); });
+          title = "הפעם החתולה ניצחה"; text = "אין דבר! נשחק שוב ואת תנצחי!"; face = "kit";
+          tttSay("הפעם החתולה ניצחה");
+          setTimeout(function () { if (ensureAudio()) { tone(523, 0, .16, "triangle", .15); tone(659, .16, .16, "triangle", .15); tone(587, .32, .3, "triangle", .15); } }, 400);
+        } else {
+          title = "תיקו! כולן ניצחו!"; text = "איזה משחק יפה. רוצה עוד משחק?"; face = "kit";
+          tttSay("תיקו!");
+          setTimeout(function () { if (ensureAudio()) { tone(659, 0, .15, "triangle", .14); tone(784, .15, .25, "triangle", .14); } }, 400);
+        }
+        $("tttTitle").textContent = title; $("tttText").textContent = text;
+        $("tttFace").innerHTML = face === "happy" ? TTT_FACE_GIRL : TTT_FACE_KIT;
+        setTimeout(function () { if (tttOver) $("tttOverlay").classList.remove("hidden"); }, w && w.who === "X" ? 1300 : 1500);
+      }
+      var tttConf = { running: false, raf: 0 };
+      function tttConfetti() {
+        var cv = $("tttConfetti"), ctx = cv.getContext("2d");
+        cv.width = window.innerWidth; cv.height = window.innerHeight;
+        var colors = ["#ff6b6b", "#ffc531", "#0fb5a3", "#ff8fab", "#4d96ff", "#ff9f45"], parts = [];
+        for (var i = 0; i < 130; i++) parts.push({ x: Math.random() * cv.width, y: -20 + Math.random() * cv.height * .6, w: 6 + Math.random() * 7, h: 8 + Math.random() * 9, vy: 1.8 + Math.random() * 2.6, vx: -1 + Math.random() * 2, rot: Math.random() * 3, vr: -.12 + Math.random() * .24, c: colors[i % 6], o: Math.random() < .3 });
+        tttConf.running = true; var t0 = performance.now();
+        function f(now) {
+          if (!tttConf.running) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          parts.forEach(function (p) {
+            p.y += p.vy; p.x += p.vx + Math.sin(now / 300 + p.rot) * .6; p.rot += p.vr;
+            if (p.y > cv.height + 24) { p.y = -24; p.x = Math.random() * cv.width; }
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+            if (now - t0 > 4200) ctx.globalAlpha = Math.max(0, 1 - (now - t0 - 4200) / 600);
+            if (p.o) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.3); ctx.fill(); } else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          if (now - t0 < 4800) tttConf.raf = requestAnimationFrame(f); else { tttConf.running = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+        }
+        cancelAnimationFrame(tttConf.raf); f(performance.now());
+      }
+      function tttStopConfetti() { tttConf.running = false; cancelAnimationFrame(tttConf.raf); var cv = $("tttConfetti"); var c = cv.getContext("2d"); if (c) c.clearRect(0, 0, cv.width, cv.height); }
+      $("openTttBtn").addEventListener("click", function () { ensureAudio(); showScreen("screen-ttt"); tttAsk(); });
+      $("tttHomeBtn").addEventListener("click", function () { clearTimeout(tttTimer); tttOver = true; tttStopConfetti(); $("tttOverlay").classList.add("hidden"); showScreen("screen-home"); });
+      $("tttMeFirst").addEventListener("click", function () { ensureAudio(); tttNew(true); });
+      $("tttKitFirst").addEventListener("click", function () { ensureAudio(); tttNew(false); });
+      $("tttAgainBtn").addEventListener("click", function () { tttAsk(); });
+      $("tttOverHome").addEventListener("click", function () { $("tttHomeBtn").click(); });
+      $("tttRestartBtn").addEventListener("click", function () { tttAsk(); });
     </script>
   </body>
 </html>
